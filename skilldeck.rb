@@ -5,7 +5,7 @@
 class Skilldeck < Formula
   desc "3-pane terminal manager for AI coding-agent skills, profiles, MCP servers, and usage telemetry"
   homepage "https://github.com/cyuberpunk/skilldeck"
-  version "0.1.3"
+  version "0.1.4"
   license "MIT"
 
   depends_on "python@3"
@@ -13,44 +13,48 @@ class Skilldeck < Formula
 
   on_macos do
     if Hardware::CPU.intel?
-      url "https://github.com/cyuberpunk/skilldeck/releases/download/v0.1.3/skilldeck_darwin_amd64.tar.gz"
-      sha256 "91bc0b0e9d91d6b1ae2f594755dedf3bc3414fb3958539c48b6e1ebdf1650727"
+      url "https://github.com/cyuberpunk/skilldeck/releases/download/v0.1.4/skilldeck_darwin_amd64.tar.gz"
+      sha256 "aa09338b715235aae0c012352aa94cda5bc198b1fcc3974637f61bb79b94b66a"
 
       define_method(:install) do
         bin.install "skilldeck"
         libexec.install "engine/skill_manager.py"
         libexec.install "engine/session.py"
+        libexec.install "engine/agents.py"
       end
     end
     if Hardware::CPU.arm?
-      url "https://github.com/cyuberpunk/skilldeck/releases/download/v0.1.3/skilldeck_darwin_arm64.tar.gz"
-      sha256 "45a7dac61faac1cacb7d3b682fcf262d702cc8cdd18979b8a967d925af8590f0"
+      url "https://github.com/cyuberpunk/skilldeck/releases/download/v0.1.4/skilldeck_darwin_arm64.tar.gz"
+      sha256 "87a94cf061260ecc94a9cf7e038456403439f9026bd677d50bac29a685123bb0"
 
       define_method(:install) do
         bin.install "skilldeck"
         libexec.install "engine/skill_manager.py"
         libexec.install "engine/session.py"
+        libexec.install "engine/agents.py"
       end
     end
   end
 
   on_linux do
     if Hardware::CPU.intel? && Hardware::CPU.is_64_bit?
-      url "https://github.com/cyuberpunk/skilldeck/releases/download/v0.1.3/skilldeck_linux_amd64.tar.gz"
-      sha256 "56e70d0668d640223c2b16f1fc21e9ffaa8f8a430a87e95c1278c0536928db67"
+      url "https://github.com/cyuberpunk/skilldeck/releases/download/v0.1.4/skilldeck_linux_amd64.tar.gz"
+      sha256 "e782c10248012827b98d3a72d48a15589c8c20ead5fee7c0923ec22ef8fa4e80"
       define_method(:install) do
         bin.install "skilldeck"
         libexec.install "engine/skill_manager.py"
         libexec.install "engine/session.py"
+        libexec.install "engine/agents.py"
       end
     end
     if Hardware::CPU.arm? && Hardware::CPU.is_64_bit?
-      url "https://github.com/cyuberpunk/skilldeck/releases/download/v0.1.3/skilldeck_linux_arm64.tar.gz"
-      sha256 "9f3896fb8d2d1b47cf8e682666ae95868941d7bdc7de3956e1b4b8ac11148224"
+      url "https://github.com/cyuberpunk/skilldeck/releases/download/v0.1.4/skilldeck_linux_arm64.tar.gz"
+      sha256 "c207865036a7b59854b3b181c9d45fa4f59e98b8ce797856913f23bf8a4cab19"
       define_method(:install) do
         bin.install "skilldeck"
         libexec.install "engine/skill_manager.py"
         libexec.install "engine/session.py"
+        libexec.install "engine/agents.py"
       end
     end
   end
@@ -60,5 +64,6 @@ class Skilldeck < Formula
     # The engine imports session.py from its own directory, so both must ship.
     assert_predicate libexec/"skill_manager.py", :exist?
     assert_predicate libexec/"session.py", :exist?
+    assert_predicate libexec/"agents.py", :exist?
   end
 end
