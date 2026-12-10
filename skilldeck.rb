@@ -5,7 +5,7 @@
 class Skilldeck < Formula
   desc "3-pane terminal manager for AI coding-agent skills, profiles, MCP servers, and usage telemetry"
   homepage "https://github.com/cyuberpunk/skilldeck"
-  version "0.1.18"
+  version "0.1.19"
   license "MIT"
 
   depends_on "python@3"
@@ -13,8 +13,8 @@ class Skilldeck < Formula
 
   on_macos do
     if Hardware::CPU.intel?
-      url "https://github.com/cyuberpunk/skilldeck/releases/download/v0.1.18/skilldeck_darwin_amd64.tar.gz"
-      sha256 "48789de54d33baf30a68659229715a39f1679b0d9b3f681236726f2dc58de033"
+      url "https://github.com/cyuberpunk/skilldeck/releases/download/v0.1.19/skilldeck_darwin_amd64.tar.gz"
+      sha256 "9b6ab5124a8afe18cf161a3dec2ee7535ff6f0d2fc28b0ebb9e686e2c5a23530"
 
       define_method(:install) do
         bin.install "skilldeck"
@@ -25,8 +25,8 @@ class Skilldeck < Formula
       end
     end
     if Hardware::CPU.arm?
-      url "https://github.com/cyuberpunk/skilldeck/releases/download/v0.1.18/skilldeck_darwin_arm64.tar.gz"
-      sha256 "b3e4d9ed6e49215d84d604eeb46642a5c5946b333298e49a0ce1ff99e5e318a2"
+      url "https://github.com/cyuberpunk/skilldeck/releases/download/v0.1.19/skilldeck_darwin_arm64.tar.gz"
+      sha256 "c603a684481691716f4b4d8c427335685b800ea0c304b6198e3903ecc73661ba"
 
       define_method(:install) do
         bin.install "skilldeck"
@@ -40,8 +40,8 @@ class Skilldeck < Formula
 
   on_linux do
     if Hardware::CPU.intel? && Hardware::CPU.is_64_bit?
-      url "https://github.com/cyuberpunk/skilldeck/releases/download/v0.1.18/skilldeck_linux_amd64.tar.gz"
-      sha256 "266e9d3375bad57ceca8c25cf16c80136df3bd799e0018b20f3ee066da1eae45"
+      url "https://github.com/cyuberpunk/skilldeck/releases/download/v0.1.19/skilldeck_linux_amd64.tar.gz"
+      sha256 "f10784fb60c1fd207e83ef4b1f665f28634f79e17a00537d4988ecde162d528b"
       define_method(:install) do
         bin.install "skilldeck"
         libexec.install "engine/skill_manager.py"
@@ -51,8 +51,8 @@ class Skilldeck < Formula
       end
     end
     if Hardware::CPU.arm? && Hardware::CPU.is_64_bit?
-      url "https://github.com/cyuberpunk/skilldeck/releases/download/v0.1.18/skilldeck_linux_arm64.tar.gz"
-      sha256 "29369fb61e724c469c97f935b8345944a423d0e321683be43d6759ed741c2791"
+      url "https://github.com/cyuberpunk/skilldeck/releases/download/v0.1.19/skilldeck_linux_arm64.tar.gz"
+      sha256 "913cdf16494807adb35d4fe5ce3c1317d4f544816362c5a09e3defaf72484c2b"
       define_method(:install) do
         bin.install "skilldeck"
         libexec.install "engine/skill_manager.py"
